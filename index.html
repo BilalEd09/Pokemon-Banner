@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pokemon GO & PTC Accounts</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#020617;
+
+color:white;
+
+padding:30px;
+
+}
+
+/* BANNER */
+
+.banner{
+
+max-width:1000px;
+
+margin:auto;
+
+background:#0f172a;
+
+border-radius:18px;
+
+padding:30px;
+
+box-shadow:0 0 60px rgba(0,0,0,.8);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* MAP BACKGROUND */
+
+.map-bg{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+background:
+
+linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+
+linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+
+background-size:40px 40px;
+
+opacity:.25;
+
+}
+
+/* HEADER */
+
+.header{
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+.header h1{
+
+margin:0;
+
+font-size:34px;
+
+}
+
+.header span{
+
+color:#38bdf8;
+
+}
+
+.header p{
+
+color:#9ca3af;
+
+}
+
+/* RADAR */
+
+.radar-wrap{
+
+display:flex;
+
+justify-content:center;
+
+margin:25px 0;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.radar{
+
+width:170px;
+
+height:170px;
+
+border-radius:50%;
+
+background:radial-gradient(circle,#0ea5e9,#020617);
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+/* RADAR BEAM */
+
+.radar:before{
+
+content:"";
+
+position:absolute;
+
+width:200%;
+
+height:200%;
+
+background:conic-gradient(
+
+transparent 0deg,
+
+rgba(34,197,94,.5) 60deg,
+
+transparent 120deg
+
+);
+
+animation:scan 4s linear infinite;
+
+}
+
+@keyframes scan{
+
+0%{transform:rotate(0)}
+
+100%{transform:rotate(360deg)}
+
+}
+
+/* RADAR RINGS */
+
+.ring{
+
+position:absolute;
+
+border:2px solid rgba(34,197,94,.5);
+
+border-radius:50%;
+
+animation:pulse 3s infinite;
+
+}
+
+.r1{width:70px;height:70px}
+
+.r2{width:120px;height:120px;animation-delay:1s}
+
+.r3{width:170px;height:170px;animation-delay:2s}
+
+@keyframes pulse{
+
+0%{transform:scale(.4);opacity:1}
+
+100%{transform:scale(1.3);opacity:0}
+
+}
+
+/* POKEBALL */
+
+.ball{
+
+width:40px;
+
+height:40px;
+
+border-radius:50%;
+
+background:linear-gradient(red 50%,white 50%);
+
+border:3px solid black;
+
+position:relative;
+
+animation:bounce 2s infinite;
+
+}
+
+.ball:after{
+
+content:"";
+
+width:12px;
+
+height:12px;
+
+background:white;
+
+border-radius:50%;
+
+border:3px solid black;
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+}
+
+@keyframes bounce{
+
+0%,100%{transform:translateY(0)}
+
+50%{transform:translateY(-6px)}
+
+}
+
+/* MAP OBJECTS */
+
+.object{
+
+position:absolute;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+}
+
+/* POKESTOP */
+
+.pokestop{
+
+background:#38bdf8;
+
+box-shadow:0 0 12px #38bdf8;
+
+animation:float 4s ease-in-out infinite;
+
+}
+
+/* GYM */
+
+.gym{
+
+background:#ef4444;
+
+box-shadow:0 0 12px #ef4444;
+
+animation:float 5s ease-in-out infinite;
+
+}
+
+/* POWERSPOT */
+
+.power{
+
+background:#a855f7;
+
+box-shadow:0 0 12px #a855f7;
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+/* SPAWN */
+
+.spawn{
+
+width:8px;
+
+height:8px;
+
+background:#22c55e;
+
+box-shadow:0 0 10px #22c55e;
+
+border-radius:50%;
+
+animation:move 12s linear infinite;
+
+}
+
+@keyframes float{
+
+0%,100%{transform:translateY(0)}
+
+50%{transform:translateY(-6px)}
+
+}
+
+@keyframes move{
+
+0%{transform:translate(0,0)}
+
+50%{transform:translate(80px,-60px)}
+
+100%{transform:translate(0,0)}
+
+}
+
+/* SERVICE GRID */
+
+.columns{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:25px;
+
+margin-top:25px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.card{
+
+background:#1f2937;
+
+padding:20px;
+
+border-radius:12px;
+
+}
+
+.ptc{border:2px solid #3b82f6}
+
+.pogo{border:2px solid #facc15}
+
+.price{
+
+background:#063b2c;
+
+color:#22c55e;
+
+display:inline-block;
+
+padding:5px 10px;
+
+border-radius:6px;
+
+margin:10px 0;
+
+font-weight:bold;
+
+}
+
+/* INFO */
+
+.info-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:25px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.info{
+
+background:#1f2937;
+
+padding:15px;
+
+border-radius:10px;
+
+}
+
+/* CTA */
+
+.footer{
+
+text-align:center;
+
+margin-top:30px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.cta{
+
+background:linear-gradient(90deg,#22c55e,#16a34a);
+
+padding:14px 28px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+text-decoration:none;
+
+color:white;
+
+box-shadow:0 0 20px rgba(34,197,94,.8);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="banner">
+
+<div class="map-bg"></div>
+
+<!-- MAP OBJECTS -->
+
+<div class="object pokestop" style="top:20%;left:15%"></div>
+
+<div class="object pokestop" style="top:60%;left:75%"></div>
+
+<div class="object gym" style="top:40%;left:85%"></div>
+
+<div class="object power" style="top:70%;left:20%"></div>
+
+<div class="spawn" style="top:35%;left:45%"></div>
+
+<div class="spawn" style="top:55%;left:30%"></div>
+
+<div class="header">
+
+<h1>🎮 Pokémon GO <span>&</span> PTC Accounts</h1>
+
+<p>Manual • Reseller Friendly</p>
+
+</div>
+
+<div class="radar-wrap">
+
+<div class="radar">
+
+<div class="ring r1"></div>
+
+<div class="ring r2"></div>
+
+<div class="ring r3"></div>
+
+<div class="ball"></div>
+
+</div>
+
+</div>
+
+<div class="columns">
+
+<div class="card ptc">
+
+<h2>💳 PTC Account Service</h2>
+
+<div class="price">IDR 50.000 / 100 akun</div>
+
+<ul>
+
+<li>Fresh & clean PTC</li>
+
+<li>Username & password</li>
+
+<li>Manual creation</li>
+
+</ul>
+
+<b>Add-On – PTC Service</b>
+
+<ul>
+
+<li>Request Username & Password<br>
+
+IDR 5.000 / 100 akun</li>
+
+</ul>
+
+</div>
+
+<div class="card pogo">
+
+<h2>🎮 Pokémon GO Account Service</h2>
+
+<div class="price">IDR 70.000 / 100 akun</div>
+
+<ul>
+
+<li>Pokémon GO Level 1</li>
+
+<li>Login via PTC</li>
+
+<li>Team not selected</li>
+
+<li>Ready / faster delivery</li>
+
+</ul>
+
+<b>Add-On – POGO Service</b>
+
+<ul>
+
+<li>Request In Game Name<br>
+
+IDR 5.000 / 100 akun</li>
+
+<li>Create Pokémon GO Account (LV1)<br>
+
+Bulk with referral: IDR 75.000 / 100 akun</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info">
+
+🛡 FREE WARRANTY<br>
+
+4×24 hours replacement
+
+</div>
+
+<div class="info">
+
+⏳ FIFO Queue System<br>
+
+Made to order
+
+</div>
+
+<div class="info">
+
+📌 Warranty only for initial condition
+
+</div>
+
+<div class="info">
+
+✅ Manual creation – No bots
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<a class="cta"
+
+href="https://wa.me/qr/6XK5IQX74KHDB1"
+
+target="_blank">
+
+📩 ORDER NOW ON WHATSAPP
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
